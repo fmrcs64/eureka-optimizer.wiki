@@ -90,10 +90,12 @@ cargo run -- --load-ir program.ll
 <li>Feature extraction for Function, BasicBlock, Instruction nodes</li>
 <li>CFG edges (predecessor/successor blocks) via <code>llvm-sys</code></li>
 <li>Real instruction latency cost via LLVM TTI C++ FFI</li>
+<li>Raw JSON Exporting</li>
 <li>CLI interface</li>
 </ul>
 <h3>In Progress</h3>
 <ul>
+<li>JSON Summarized Costs</li>
 <li>XGBoost pipeline in Python — train a model on <code>-O0</code> vs <code>-O2</code> IR feature pairs to predict optimization opportunity</li>
 </ul>
 <h3>Planned</h3>
