@@ -20,10 +20,10 @@
         │   ├─ Node::BasicBlock
         │   └─ Node::Instruction  ←── cost via TTI (ffi.rs + tti_wrapper.cpp)
         ▼
-  schema.rs  ←─────────────── serializes features to JSON (W.I.P)
+  schema.rs  ←─────────────── serializes features to JSON
         │
         ▼
-  XGBoost / GNN (Python)  ←── predicts best LLVM passes (W.I.P)
+  XGBoost / GNN (Python)  ←── predicts best LLVM passes
         │
         ▼
   opt  ←───────────────────── applies suggested transformations
@@ -55,7 +55,7 @@ Node | Feature vector
 -- | --
 Function | [arg_count]
 BasicBlock | [pred_count, succ_count, is_entry, is_exit]
-Instruction | [cost, opcode_id, operand_count]
+Instruction | [cost, raw_opcode_id, operand_count, opcode]
 
 
 <hr>
@@ -94,12 +94,10 @@ cargo run -- --load-ir program.ll
 </ul>
 <h3>In Progress</h3>
 <ul>
-<li><code>schema.rs</code> — JSON serialization of feature vectors for ML pipeline</li>
-<li>Fix anonymous BasicBlock/Function names in debug output</li>
+<li>XGBoost pipeline in Python — train a model on <code>-O0</code> vs <code>-O2</code> IR feature pairs to predict optimization opportunity</li>
 </ul>
 <h3>Planned</h3>
 <ul>
-<li><strong>XGBoost pipeline</strong> — train a model on <code>-O0</code> vs <code>-O2</code> IR feature pairs to predict optimization opportunity</li>
 <li><strong>GNN support</strong> — use the IRGraph structure directly as input to a Graph Neural Network</li>
 <li><strong>SQLite reporting</strong> — weekly model performance reports</li>
 <li><strong>Multi-architecture support</strong> — extend TTI wrapper beyond x86_64 (AArch64, RISC-V)</li>
